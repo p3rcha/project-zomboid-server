@@ -1,0 +1,9 @@
+# Keep only the compose file and the server config folder in version control.
+# Everything else under data/ is treated as runtime/generated content.
+/data/**
+!/data/Server/
+!/data/Server/**
+
+# Keep the compose file and this ignore file.
+!/docker-compose.yml
+!/.gitignore

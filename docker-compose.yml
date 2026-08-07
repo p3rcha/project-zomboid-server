@@ -1,0 +1,47 @@
+services:
+  zomboid:
+    image: danixu86/project-zomboid-dedicated-server:latest
+    container_name: pz-server
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      # Mandatory on first run only (can be removed after first successful start,
+      # since the server logs args in clear text)
+      ADMINUSERNAME: admin
+      ADMINPASSWORD: AdminPassword123!
+
+      # Optional server settings
+      SERVERNAME: p3rcha
+      DISPLAYNAME: "p3rcha"
+      PASSWORD: "1234"              # server join password, leave empty for public
+      RCONPASSWORD: RCONAdminPassword123!
+      PUBLIC: "true"             # show in the in-game server browser
+      SERVERPRESET: Apocalypse   # Apocalypse | Beginner | Builder | FirstWeek | SixMonthsLater | Survival | Survivor
+
+      # Resources
+      MIN_MEMORY: 2048m
+      MAX_MEMORY: 6144m
+
+      # Networking
+      PORT: 16261
+      STEAMPORT1: 8766
+      STEAMPORT2: 8767
+      STEAMVAC: "true"
+
+      # Mods (leave empty if none)
+      WORKSHOP_IDS: "2867431511;3435796523;2972289937;3152529790;3110913021;2851764922;2845952197;2940354599;3001592312;3110911330;2932549988;2896041179;3077900375;2886832257;2866258937;2804531012;2956146279;2847184718;2625625421;2642541073;2710167561;2950902979;2286124931;3171167894;2544353492;3777237134;3774523641;3387957272;3774168271;3776747895;3775549570;3774776279;3774826484;3772979228;3775744177;3776531193;3774789651;3717902500;3753700423;3750907049;3749026793;"
+      MOD_IDS: "\\simpleStatus;\\88toyotaHilux;\\VisibleGeneratorRange;\\93suburban;\\90bmwE30;\\SearchModeAPI;\\ReadWhileWalking;\\FitnessAndWorkoutOverhaul;\\93mustang;\\87fordB700;\\89isuzuTrooper;\\errorMagnifier;\\modUpdateAlertSystem;\\82jeepJ10;\\MiniHealthPanel;\\DrawOnMap;\\RainCleansBlood;\\ProximityInventory;\\KI5Containers;\\92amgeneralM998;\\MapLegendUI;\\EquipmentUI;\\CombatText;\\tsaerolib;\\HasBeenRead;\\AutoAll;\\BetterSortingReborn;\\DetailedDescriptions;\\TVFR;\\MultiVHSTVs;\\AlicesWeaponSling;\\ClimbLadders;\\JumboTreeIndoorFix;\\PlainMoodlesRedone;\\JestersGunPack;\\PalmPilot;\\LongTermPreservation;\\JB_BugsInLights;\\PZPulse;\\ScarSystem;\\CarryVisibleItemsInHands;"
+      MODFOLDERS: workshop,steam,mods
+
+      CACHEDIR: /home/steam/Zomboid
+      LANG: en_EN.UTF-8
+
+    ports:
+      - "16261:16261/udp"
+      - "16262-16272:16262-16272/tcp"   # client slot range, expand if you host more players
+      - "8766:8766/udp"
+      - "8767:8767/udp"
+
+    volumes:
+      - ./data:/home/steam/Zomboid   # persists saves, config, logs, mods
