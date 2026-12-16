@@ -25,8 +25,8 @@ services:
       STEAMPORT2: 8767
       STEAMVAC: "true"
       # Mods (both lists are rewritten into the server ini on every start)
-      WORKSHOP_IDS: ""
-      MOD_IDS: ""
+      WORKSHOP_IDS: "3776182375;3330403100;3797297857;3753700423;3755993986;3739256322;3783094058;3508537032;3502080466;2950902979"
+      MOD_IDS: "\\CHStatusHUD;\\KI5trailers;\\MilBP;\\PZ_Pulse;\\GasPumpIndicator;\\RetroDashboard;\\VanillaOutfitsExpanded;\\NeatUI_Framework;\\Neat_Crafting;\\EQUIPMENT_UI"
       MODFOLDERS: workshop,steam,mods
       CACHEDIR: /home/steam/Zomboid
       LANG: en_US.UTF-8
