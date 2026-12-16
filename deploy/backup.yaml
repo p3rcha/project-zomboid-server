@@ -1,0 +1,5 @@
+# Read by backup/backup-project.sh. Mods are re-downloadable, so not backed up.
+paths:
+  - /srv/data/zomboid/server/Saves
+  - /srv/data/zomboid/server/Server
+  - /srv/data/zomboid/server/db

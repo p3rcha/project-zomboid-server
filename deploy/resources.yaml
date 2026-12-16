@@ -1,0 +1,4 @@
+# Documentacion del reparto (lo aplica compose via cpuset/mem_limit)
+profile: game
+cpuset: "2-3,8-9"
+memory: 10g
