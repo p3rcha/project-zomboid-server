@@ -16,7 +16,7 @@ echo "deploy: $OLD -> $(git -C "$REPO" rev-parse --short HEAD) ($BRANCH)"
 
 # The server rewrites its config at runtime, so the repo copy only seeds missing files.
 D=/srv/data/zomboid
-mkdir -p "$D/server/Server" "$D/workshop"
+mkdir -p "$D/server/Server" "$D/workshop" "$D/game"
 for f in "$REPO"/config/*; do
   [ -e "$D/server/Server/$(basename "$f")" ] || cp "$f" "$D/server/Server/"
 done

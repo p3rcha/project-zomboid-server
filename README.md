@@ -7,7 +7,7 @@ deploy/compose.yaml   # server + mod list (WORKSHOP_IDS / MOD_IDS)
 deploy/deploy.sh      # pull + seed config + up
 config/               # initial server ini and sandbox vars
 .env                  # passwords, only on the server
-/srv/data/zomboid/    # saves, live config, logs, downloaded mods
+/srv/data/zomboid/    # game install, saves, live config, logs, downloaded mods
 ```
 
 - Deploy: `CONFIRM=si /srv/platform/scripts/deploy.sh zomboid main`
