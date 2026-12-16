@@ -16,6 +16,7 @@ services:
       RCONPASSWORD: ${RCONPASSWORD:?set in ../.env}
       PUBLIC: "true"
       SERVERPRESET: Apocalypse
+      FORCEUPDATE: "true"    # the image can lag behind Steam; update to the current public build on start
       MIN_MEMORY: 2048m
       MAX_MEMORY: 6144m
       PORT: 16261
